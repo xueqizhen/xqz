@@ -5,6 +5,20 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>日期计算器</title>
     <style>
+        :root {
+            --primary-color: #10b981;
+            --primary-dark: #059669;
+            --secondary-color: #3b82f6;
+            --bg-light: #f0fdf4;
+            --bg-card: #ffffff;
+            --text-primary: #1f2937;
+            --text-secondary: #6b7280;
+            --border-color: #e5e7eb;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+
         * {
             margin: 0;
             padding: 0;
@@ -12,10 +26,8 @@
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
-            background: linear-gradient(-45deg, #667eea, #764ba2, #f093fb, #f5576c);
-            background-size: 400% 400%;
-            animation: gradientShift 15s ease infinite;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background: linear-gradient(180deg, var(--bg-light) 0%, #ecfdf5 100%);
             min-height: 100vh;
             display: flex;
             justify-content: center;
@@ -23,99 +35,75 @@
             padding: 20px;
         }
 
-        @keyframes gradientShift {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-
         .container {
-            background: rgba(255, 255, 255, 0.95);
-            backdrop-filter: blur(10px);
+            background: var(--bg-card);
             border-radius: 24px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.15), 0 20px 60px rgba(0, 0, 0, 0.1);
-            padding: 40px;
-            max-width: 500px;
+            box-shadow: var(--shadow-lg);
+            padding: 32px;
+            max-width: 480px;
             width: 100%;
-            animation: containerFloat 6s ease-in-out infinite;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-        }
-
-        .container:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.2), 0 25px 70px rgba(0, 0, 0, 0.15);
-        }
-
-        @keyframes containerFloat {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-3px); }
-        }
-
-        h1 {
-            text-align: center;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 50%, #f093fb 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-bottom: 30px;
-            font-size: 32px;
-            font-weight: 700;
-            text-shadow: 0 2px 10px rgba(102, 126, 234, 0.3);
-            animation: titleGlow 2s ease-in-out infinite alternate;
-        }
-
-        @keyframes titleGlow {
-            from { filter: drop-shadow(0 0 5px rgba(102, 126, 234, 0.3)); }
-            to { filter: drop-shadow(0 0 15px rgba(156, 39, 176, 0.5)); }
-        }
-
-        .tabs {
-            display: flex;
-            margin-bottom: 30px;
-            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
-            border-radius: 12px;
-            padding: 4px;
-        }
-
-        .tab {
-            flex: 1;
-            padding: 14px 12px;
-            text-align: center;
-            cursor: pointer;
-            font-size: 16px;
-            font-weight: 600;
-            color: #666;
-            border-radius: 10px;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            position: relative;
             overflow: hidden;
         }
 
-        .tab::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.1), transparent);
-            transition: left 0.5s;
+        .header {
+            text-align: center;
+            margin-bottom: 28px;
         }
 
-        .tab:hover::before {
-            left: 100%;
+        .header-icon {
+            width: 64px;
+            height: 64px;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--secondary-color) 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 16px;
+            font-size: 28px;
+            box-shadow: 0 4px 20px rgba(16, 185, 129, 0.4);
+        }
+
+        .header-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .header-subtitle {
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            margin-bottom: 24px;
+        }
+
+        .tab {
+            padding: 14px 12px;
+            text-align: center;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            border-radius: 12px;
+            transition: all 0.2s ease;
+            background: #f9fafb;
+            border: 2px solid transparent;
         }
 
         .tab:hover {
-            color: #667eea;
-            transform: translateY(-1px);
+            background: #f3f4f6;
         }
 
         .tab.active {
+            background: var(--primary-color);
             color: white;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
-            transform: translateY(-1px);
+            border-color: var(--primary-dark);
+            box-shadow: 0 4px 12px rgba(16, 185, 129, 0.3);
         }
 
         .tab-content {
@@ -124,237 +112,195 @@
 
         .tab-content.active {
             display: block;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
         }
 
         .input-group {
-            margin-bottom: 20px;
+            margin-bottom: 18px;
         }
 
         .input-group label {
             display: block;
-            margin-bottom: 8px;
-            color: #555;
-            font-weight: 500;
+            margin-bottom: 6px;
+            color: var(--text-primary);
+            font-weight: 600;
+            font-size: 14px;
         }
 
         .input-group input {
             width: 100%;
-            padding: 14px 18px;
-            border: 2px solid #e0e0e0;
-            border-radius: 14px;
-            font-size: 16px;
+            padding: 14px 16px;
+            border: 2px solid var(--border-color);
+            border-radius: 12px;
+            font-size: 15px;
             font-family: inherit;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            transition: all 0.2s ease;
             outline: none;
-            background: linear-gradient(135deg, #ffffff 0%, #fafafa 100%);
-        }
-
-        .input-group input:focus {
-            border-color: #667eea;
-            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.15), 0 4px 20px rgba(102, 126, 234, 0.1);
-            transform: translateY(-2px);
             background: white;
         }
 
-        .input-group input:hover {
-            border-color: #b0b0b0;
-        }
-
-        .input-group input.error {
-            border-color: #e74c3c;
+        .input-group input:focus {
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1);
         }
 
         .input-row {
-            display: flex;
-            gap: 15px;
-        }
-
-        .input-row .input-group {
-            flex: 1;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
         }
 
         .btn {
             width: 100%;
-            padding: 16px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 14px;
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-dark) 100%);
             color: white;
             border: none;
-            border-radius: 14px;
-            font-size: 18px;
-            font-weight: 700;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 600;
             cursor: pointer;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            margin-top: 10px;
-            position: relative;
-            overflow: hidden;
-            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
-        }
-
-        .btn::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
-            transition: left 0.5s;
-        }
-
-        .btn:hover::before {
-            left: 100%;
+            transition: all 0.2s ease;
+            margin-top: 8px;
+            box-shadow: 0 4px 14px rgba(16, 185, 129, 0.3);
         }
 
         .btn:hover {
-            transform: translateY(-3px) scale(1.02);
-            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.5), 0 4px 15px rgba(118, 75, 162, 0.3);
+            transform: translateY(-1px);
+            box-shadow: 0 6px 20px rgba(16, 185, 129, 0.4);
         }
 
         .btn:active {
-            transform: translateY(-1px) scale(0.98);
-            box-shadow: 0 2px 10px rgba(102, 126, 234, 0.3);
+            transform: translateY(0);
         }
 
         .result {
-            margin-top: 25px;
-            padding: 24px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            margin-top: 20px;
+            padding: 20px;
+            background: linear-gradient(135deg, var(--primary-color) 0%, #047857 100%);
             border-radius: 16px;
             display: none;
-            box-shadow: 0 8px 32px rgba(102, 126, 234, 0.4);
-            animation: resultFadeIn 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px) scale(0.95); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
         }
 
         .result.show {
             display: block;
         }
 
-        @keyframes resultFadeIn {
-            from {
-                opacity: 0;
-                transform: translateY(20px) scale(0.95);
-            }
-            to {
-                opacity: 1;
-                transform: translateY(0) scale(1);
-            }
+        .result-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .result-icon {
+            width: 32px;
+            height: 32px;
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
         }
 
         .result-title {
-            font-size: 14px;
+            font-size: 13px;
             color: rgba(255, 255, 255, 0.8);
-            margin-bottom: 12px;
             font-weight: 500;
-            text-transform: uppercase;
-            letter-spacing: 1px;
         }
 
         .result-value {
-            font-size: 40px;
-            font-weight: 800;
+            font-size: 36px;
+            font-weight: 700;
             color: white;
-            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
+            line-height: 1.2;
         }
 
         .result-detail {
-            font-size: 15px;
+            font-size: 14px;
             color: rgba(255, 255, 255, 0.9);
-            margin-top: 10px;
-            font-weight: 500;
+            margin-top: 8px;
         }
 
         .error-message {
-            color: #e74c3c;
-            font-size: 14px;
-            margin-top: 12px;
-            padding: 12px 16px;
-            background: rgba(231, 76, 60, 0.1);
-            border-radius: 10px;
-            border-left: 4px solid #e74c3c;
+            color: #dc2626;
+            font-size: 13px;
+            margin-top: 10px;
+            padding: 10px 12px;
+            background: #fef2f2;
+            border-radius: 8px;
             display: none;
-            animation: errorShake 0.3s ease;
         }
 
         .error-message.show {
             display: block;
+            animation: shake 0.3s ease;
         }
 
-        @keyframes errorShake {
+        @keyframes shake {
             0%, 100% { transform: translateX(0); }
-            20%, 60% { transform: translateX(-5px); }
-            40%, 80% { transform: translateX(5px); }
+            25% { transform: translateX(-4px); }
+            75% { transform: translateX(4px); }
+        }
+
+        .calculate-type {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-bottom: 18px;
+        }
+
+        .calc-btn {
+            padding: 12px;
+            border: 2px solid var(--border-color);
+            border-radius: 10px;
+            background: white;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            transition: all 0.2s ease;
+        }
+
+        .calc-btn:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .calc-btn.active {
+            background: var(--primary-color);
+            border-color: var(--primary-dark);
+            color: white;
         }
 
         .footer {
             text-align: center;
-            margin-top: 25px;
-            padding-top: 20px;
-            border-top: 1px solid #eee;
-            color: #999;
-            font-size: 14px;
-        }
-
-        .calculate-type {
-            display: flex;
-            gap: 12px;
-            margin-bottom: 20px;
-        }
-
-        .calc-btn {
-            flex: 1;
-            padding: 14px 12px;
-            border: 2px solid #e0e0e0;
-            border-radius: 12px;
-            background: linear-gradient(135deg, #ffffff 0%, #fafafa 100%);
-            cursor: pointer;
-            font-size: 15px;
-            font-weight: 600;
-            color: #666;
-            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .calc-btn::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(90deg, transparent, rgba(102, 126, 234, 0.1), transparent);
-            transition: left 0.5s;
-        }
-
-        .calc-btn:hover::before {
-            left: 100%;
-        }
-
-        .calc-btn:hover {
-            border-color: #b0b0b0;
-            transform: translateY(-2px);
-            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
-        }
-
-        .calc-btn.active {
-            border-color: #667eea;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-            color: white;
-            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
-            transform: translateY(-2px);
+            margin-top: 24px;
+            padding-top: 16px;
+            border-top: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            font-size: 12px;
         }
 
         @media (max-width: 480px) {
             .container {
-                padding: 25px;
+                padding: 24px;
             }
             
-            h1 {
-                font-size: 24px;
-            }
-            
-            .input-row {
-                flex-direction: column;
+            .header-title {
+                font-size: 20px;
             }
             
             .result-value {
@@ -365,8 +311,12 @@
 </head>
 <body>
     <div class="container">
-        <h1>📅 日期计算器</h1>
-        
+        <div class="header">
+            <div class="header-icon">📅</div>
+            <h1 class="header-title">日期计算器</h1>
+            <p class="header-subtitle">轻松计算日期差与日期加减</p>
+        </div>
+
         <div class="tabs">
             <div class="tab active" data-tab="diff">日期差计算</div>
             <div class="tab" data-tab="addsub">日期加减</div>
@@ -386,8 +336,11 @@
             <button class="btn" onclick="calculateDiff()">计算天数差</button>
             <div class="error-message" id="diffError"></div>
             <div class="result" id="diffResult">
-                <div class="result-title">计算结果</div>
-                <div class="result-value" id="diffDays">0</div>
+                <div class="result-header">
+                    <span class="result-icon">✨</span>
+                    <span class="result-title">计算结果</span>
+                </div>
+                <div class="result-value" id="diffDays">0 天</div>
                 <div class="result-detail" id="diffDetail"></div>
             </div>
         </div>
@@ -408,14 +361,17 @@
             <button class="btn" onclick="calculateAddSub()">计算结果</button>
             <div class="error-message" id="addsubError"></div>
             <div class="result" id="addsubResult">
-                <div class="result-title">计算结果</div>
+                <div class="result-header">
+                    <span class="result-icon">🎯</span>
+                    <span class="result-title">计算结果</span>
+                </div>
                 <div class="result-value" id="resultDate"></div>
                 <div class="result-detail" id="resultWeek"></div>
             </div>
         </div>
 
         <div class="footer">
-            日期计算器 - 生活效率工具
+            生活效率工具 · 日期计算器
         </div>
     </div>
 
